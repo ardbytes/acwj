@@ -11,6 +11,9 @@ class CommandComparisonTest < Minitest::Test
   ].freeze
 
   def test_commands_produce_same_output
+    _, status = Open3.capture2('make')
+
+    assert_equal status, 0
     INPUTS.each do |input|
       output1, _ = Open3.capture2('./scanner', input)
       output2, _ = Open3.capture2('./scanner.rb', input)
